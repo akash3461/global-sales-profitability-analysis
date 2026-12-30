@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian · Sales Intelligence</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M1 29 13 6h7L8 29z" fill="#5be3c3"/><path d="M12 29 24 6h6L18 29z" fill="#fff"/><path d="M22 29 29 16l6 13z" fill="#5be3c3"/></svg>Meridian</div>
+<nav id="nav" aria-label="Reports"></nav><button id="about" title="About the project" aria-label="About Akash Malhari Chavan">AC</button>
+</div></header>
+<main class="wrap">
+<div class="heading"><div><div class="eyebrow">SALES INTELLIGENCE</div><h1 id="title"></h1></div><div class="actions"><button id="info">About data</button><button id="export">Export CSV</button></div></div>
+<div id="filters"></div>
+<div id="report" aria-live="polite"></div>
+<footer><span>Analysis by <b>Akash Malhari Chavan</b></span><span>Sample orders &nbsp; / &nbsp; 01 Jan 2010 – 28 Jul 2017</span></footer>
+</main>
+<dialog id="notes"><form method="dialog"><button aria-label="Close">×</button></form><h2>About this dashboard</h2>
+<p>Built by Akash Malhari Chavan with <a href="https://github.com/miyomui/ProjectAIE321-Kaggle-Dataset-Sales-Records/blob/main/data/100000%20Sales%20Records.csv" target="_blank" rel="noopener">100,000 sample sales records</a> across 185 countries. Figures use the original monetary units. The source does not specify a currency.</p>
+<p><b>Coverage.</b> The final year ends on July 28. Year-over-year changes compare the selected year with the same period a year earlier. With all years selected, the cards show full totals and changes compare 2017 YTD with 2016 through July 28. The final trend point is partial.</p>
+<p><b>Gross margin</b> is total profit divided by revenue. The discount model holds unit cost and product mix constant. Required volume lift is the increase needed to restore historical gross profit. The model does not predict demand.</p>
+<p><b>Shipping time</b> measures order to dispatch. The 30-day threshold is illustrative. P90 uses linear interpolation. Export downloads the current view as a summary CSV.</p></dialog>
+<div id="tip" hidden></div>
+<script src="data.js"></script><script src="icons.js"></script><script src="app.js"></script></body></html>

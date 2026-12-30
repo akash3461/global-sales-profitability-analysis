@@ -1,0 +1,43 @@
+Order count = COUNTROWS(Orders)
+
+Sales amount = SUM(Orders[RevenueCents])/100
+
+Cost amount = SUM(Orders[CostCents])/100
+
+Gross profit = [Sales amount]-[Cost amount]
+
+Margin = DIVIDE([Gross profit],[Sales amount])
+
+Sales M = [Sales amount]/1000000
+
+Profit M = [Gross profit]/1000000
+
+Average order = DIVIDE([Sales amount],[Order count])
+
+Units sold = SUM(Orders[Units])
+
+Days to ship = AVERAGE(Orders[ShipDays])
+
+P90 ship days = PERCENTILE.INC(Orders[ShipDays],0.9)
+
+Over 30 days = DIVIDE(CALCULATE([Order count],Orders[ShipDays]>30),[Order count])
+
+Profit contribution = DIVIDE([Gross profit],CALCULATE([Gross profit],ALLSELECTED(Products)))
+
+Discount rate = DIVIDE(SELECTEDVALUE(Scenario[Points],0),100)
+
+Scenario profit M = [Profit M]-[Sales M]*[Discount rate]
+
+Scenario margin = DIVIDE([Scenario profit M],[Sales M]*(1-[Discount rate]))
+
+Profit change M = -[Sales M]*[Discount rate]
+
+Volume uplift = IF([Scenario profit M]>0,DIVIDE([Gross profit],1000000*[Scenario profit M])-1)
+
+Latest year sales = VAR Y=MAX(Dates[Year]) RETURN CALCULATE([Sales amount],Dates[Year]=Y)
+
+Prior comparable sales = VAR Y=MAX(Dates[Year]) VAR Cutoff=IF(Y=2017,"2016-07-28","9999-12-31") RETURN CALCULATE([Sales amount],Dates[Year]=Y-1, Dates[OrderDate]<=Cutoff)
+
+Latest YoY = DIVIDE([Latest year sales]-[Prior comparable sales],[Prior comparable sales])
+
+Products at loss = COALESCE(COUNTROWS(FILTER(VALUES(Products[Product]),[Scenario profit M]<0)),0)
